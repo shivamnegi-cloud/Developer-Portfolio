@@ -1,0 +1,24 @@
+========================================
+       SYSTEM INFORMATION REPORT
+========================================
+Name: Shivam Negi
+Roll Number: 2601010235
+Date: Sat Dec  5 07:06:49 UTC 2026
+
+---------- CPU INFORMATION ----------
+CPU Model:
+Model name:                              12th Gen Intel(R) Core(TM) i3-1215U
+CPU Cores:
+8
+
+---------- MEMORY INFORMATION ----------
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       669Mi       2.5Gi       4.1Mi       589Mi       3.0Gi
+
+---------- TOP 3 CPU PROCESSES ----------
+    PID COMMAND         %CPU
+    790 unattended-upgr 60.0
+   1354 unattended-upgr  8.9
+   1168 polkitd          0.8
+
+Report generated successfully.
