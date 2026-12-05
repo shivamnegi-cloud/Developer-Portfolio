@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # Author: Shivam Negi
+# Roll Number: 2601010235
 
 echo "========================================"
 echo "       SYSTEM INFORMATION REPORT"
@@ -13,12 +14,16 @@ echo
 echo "---------- CPU INFORMATION ----------"
 echo "CPU Model:"
 lscpu | grep "Model name" | head -1
-echo "CPU Cores:"
+
+echo "Physical CPU Cores:"
+lscpu -p=CORE,SOCKET | grep -v '^#' | sort -u | wc -l
+
+echo "Logical CPUs:"
 nproc
 echo
 
 echo "---------- MEMORY INFORMATION ----------"
-free -h | awk 'NR==1 || NR==2 {print}'
+free -h
 echo
 
 echo "---------- TOP 3 CPU PROCESSES ----------"

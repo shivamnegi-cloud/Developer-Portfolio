@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shivam Negi — B.Tech Computer Science student at K.R. Mangalam University, focused on Full-Stack Development.">
+    <meta name="theme-color" content="#080b18">
+    <title>Shivam Negi | Developer Portfolio</title>
+
+    <style>
+        :root {
+            --background: #080b18;
+            --surface: #11162a;
+            --surface-light: #171e36;
+            --text: #f4f5ff;
+            --muted: #a6aec7;
+            --violet: #9875ff;
+            --cyan: #48d9e8;
+            --border: rgba(255,255,255,.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(8,11,24,.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .logo span {
+            color: var(--violet);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: .92rem;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .hero {
+            min-height: 610px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -100px;
+            top: 70px;
+            background: var(--violet);
+            filter: blur(170px);
+            opacity: .17;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 760px;
+            padding: 100px 0;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: .78rem;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin: 18px 0;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, var(--violet), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 1.08rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-weight: 700;
+            transition: transform .2s, opacity .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            opacity: .9;
+        }
+
+        .primary {
+            color: #080b18;
+            background: linear-gradient(100deg, var(--violet), var(--cyan));
+        }
+
+        .secondary {
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 70px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .about-card,
+        .project-card,
+        .contact-card {
+            background: linear-gradient(145deg, var(--surface), #0d1223);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 30px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .detail {
+            padding: 16px;
+            border-radius: 10px;
+            background: var(--surface-light);
+        }
+
+        .detail small {
+            color: var(--cyan);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .detail strong {
+            font-size: .96rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .skill {
+            padding: 22px 15px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-weight: 600;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .skill:hover {
+            transform: translateY(-4px);
+            border-color: var(--violet);
+        }
+
+        .project-card {
+            max-width: 720px;
+            transition: border-color .2s;
+        }
+
+        .project-card:hover {
+            border-color: var(--violet);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            color: var(--cyan);
+            background: rgba(72,217,232,.08);
+            border: 1px solid rgba(72,217,232,.18);
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: .8rem;
+        }
+
+        .contact-card {
+            text-align: center;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            margin: 10px 0 24px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            padding: 25px 0;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 750px) {
+            .nav-links {
+                gap: 13px;
+                font-size: .82rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 540px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                justify-content: center;
+                padding: 12px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card,
+            .project-card,
+            .contact-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container" aria-label="Main navigation">
+            <a class="logo" href="#home">Shivam<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">Computer Science Student · Developer</p>
+                <h1>Hi, I'm Shivam<br><span class="gradient-text">Negi.</span></h1>
+                <p class="hero-description">
+                    A B.Tech Computer Science and Engineering student at
+                    K.R. Mangalam University, exploring software development
+                    and building a strong foundation in Full-Stack Development.
+                </p>
+                <div class="buttons">
+                    <a class="button primary" href="#projects">Explore Projects</a>
+                    <a class="button secondary" href="Portfolio/resume.pdf" target="_blank" rel="noopener">View Resume</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Get to know me</p>
+                    <h2>About <span class="gradient-text">Me</span></h2>
+                    <p>A little about my academic journey and interests.</p>
+                </div>
+
+                <div class="about-card">
+                    <p>
+                        I'm Shivam Negi, a first-semester B.Tech student
+                        passionate about learning how software and technology
+                        work. I am developing practical skills through
+                        programming, Linux, shell scripting, APIs, and
+                        version control. My current focus is strengthening
+                        the fundamentals needed to grow as a Full-Stack Developer.
+                    </p>
+
+                    <div class="details">
+                        <div class="detail">
+                            <small>University</small>
+                            <strong>K.R. Mangalam University</strong>
+                        </div>
+                        <div class="detail">
+                            <small>Degree</small>
+                            <strong>B.Tech CSE</strong>
+                        </div>
+                        <div class="detail">
+                            <small>Specialization</small>
+                            <strong>Full-Stack Development</strong>
+                        </div>
+                        <div class="detail">
+                            <small>Academic Batch</small>
+                            <strong>2026–2030</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">What I'm learning</p>
+                    <h2>Technical <span class="gradient-text">Skills</span></h2>
+                    <p>Technologies and tools I've been working with.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill">Python</div>
+                    <div class="skill">Bash / Shell</div>
+                    <div class="skill">Linux</div>
+                    <div class="skill">Git &amp; GitHub</div>
+                    <div class="skill">HTML</div>
+                    <div class="skill">REST APIs</div>
+                    <div class="skill">JSON</div>
+                    <div class="skill">Command Line</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">My work</p>
+                    <h2>Featured <span class="gradient-text">Project</span></h2>
+                    <p>A practical project developed as part of my learning journey.</p>
+                </div>
+
+                <article class="project-card">
+                    <h3>Developer Portfolio</h3>
+                    <p>
+                        A personal academic repository documenting Linux system
+                        information, command-line exercises, automation scripts,
+                        API integration, and portfolio development.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">Shell Scripting</span>
+                        <span class="tag">REST API</span>
+                        <span class="tag">GitHub</span>
+                    </div>
+                    <a class="button primary"
+                       href="https://github.com/shivamnegi-cloud/Developer-Portfolio"
+                       target="_blank" rel="noopener">
+                        View on GitHub ↗
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-card">
+                    <p class="eyebrow">Let's connect</p>
+                    <h2>Get in <span class="gradient-text">Touch</span></h2>
+                    <p>
+                        Connect with me to follow my learning journey,
+                        projects, and development progress.
+                    </p>
+                    <div class="buttons" style="justify-content:center">
+                        <a class="button primary"
+                           href="https://github.com/shivamnegi-cloud"
+                           target="_blank" rel="noopener">GitHub ↗</a>
+                        <a class="button secondary"
+                           href="https://www.linkedin.com/in/shivam-negi-0bb792430/"
+                           target="_blank" rel="noopener">LinkedIn ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2026 Shivam Negi · Built with HTML and CSS.
+        </div>
+    </footer>
+</body>
+</html>
